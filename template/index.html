@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Summarization</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        textarea { width: 100%; height: 150px; }
+        input[type=number] { width: 60px; }
+        .summary { margin-top: 20px; padding: 10px; border: 1px solid #ccc; background: #f9f9f9; }
+    </style>
+</head>
+<body>
+    <h1>Text Summarization API</h1>
+    <form method="post">
+        <label>Enter Text:</label><br>
+        <textarea name="text">{{ text if text else "" }}</textarea><br><br>
+        <label>Max Length:</label>
+        <input type="number" name="max_length" value="50"><br><br>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+    <div class="summary">
+        <h3>Summary:</h3>
+        <p>{{ summary }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
